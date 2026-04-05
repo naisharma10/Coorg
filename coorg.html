@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coorg Awaits 🌿 — Your Dream Girls Trip</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blush: #f5d9d0; --rose: #e8b4a4; --sage: #b5c8b1; --mint: #c8ddd4;
+    --lavender: #d4c5e2; --cream: #fdf6ee; --peach: #f7c5a8;
+    --dusty-teal: #7aada0; --warm-brown: #7a5c4a;
+    --text-dark: #3b2e28; --text-mid: #6b5a52;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+.cursor { width:16px;height:16px;background:var(–rose);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply; }
+.cursor-ring { width:38px;height:38px;border:2px solid var(–sage);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width 0.3s,height 0.3s; }
+
+/* NAV */
+nav { position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;background:rgba(253,246,238,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(181,200,177,0.3); }
+.logo { font-family:‘Playfair Display’,serif;font-size:1.35rem;font-style:italic;color:var(–warm-brown); }
+.logo span { color:var(–dusty-teal); }
+nav ul { list-style:none;display:flex;gap:2.2rem; }
+nav ul a { text-decoration:none;color:var(–text-mid);font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;transition:color 0.2s;position:relative; }
+nav ul a::after { content:’’;position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(–dusty-teal);transition:width 0.3s; }
+nav ul a:hover { color:var(–dusty-teal); }
+nav ul a:hover::after { width:100%; }
+
+/* HERO */
+.hero { height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center; }
+.hero-img { position:absolute;inset:-18%;will-change:transform; }
+.hero-img img { width:100%;height:100%;object-fit:cover; }
+.hero-overlay { position:absolute;inset:0;background:linear-gradient(to bottom, rgba(20,40,30,0.3) 0%, rgba(10,30,20,0.6) 60%, rgba(5,20,15,0.75) 100%); }
+.hero-content { position:relative;z-index:10;text-align:center;padding:2rem; }
+.hero-eyebrow { display:inline-block;font-size:0.76rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.92);background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);padding:0.45rem 1.3rem;border-radius:100px;margin-bottom:1.8rem;animation:fadeUp 1s ease both;backdrop-filter:blur(6px); }
+.hero-title { font-family:‘Playfair Display’,serif;font-size:clamp(3.5rem,9vw,7.5rem);line-height:1.05;color:white;margin-bottom:1.2rem;animation:fadeUp 1s 0.2s ease both;text-shadow:0 4px 40px rgba(0,0,0,0.4); }
+.hero-title em { font-style:italic;color:#a8dbc0;display:block; }
+.hero-sub { font-family:‘Cormorant Garamond’,serif;font-size:1.4rem;color:rgba(255,255,255,0.88);font-weight:300;font-style:italic;margin-bottom:2.5rem;animation:fadeUp 1s 0.4s ease both;max-width:520px;margin-left:auto;margin-right:auto; }
+.hero-cta { display:inline-flex;align-items:center;gap:0.6rem;background:var(–peach);color:var(–warm-brown);padding:0.95rem 2.5rem;border-radius:100px;text-decoration:none;font-size:0.92rem;font-weight:600;letter-spacing:0.04em;animation:fadeUp 1s 0.6s ease both;transition:transform 0.25s,box-shadow 0.25s;box-shadow:0 8px 30px rgba(247,197,168,0.45); }
+.hero-cta:hover { transform:translateY(-4px);box-shadow:0 14px 40px rgba(247,197,168,0.6); }
+.scroll-hint { position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.65);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;animation:fadeUp 1s 1s ease both;z-index:10; }
+.sline { width:1px;height:48px;background:linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);animation:lpulse 2s ease-in-out infinite; }
+@keyframes lpulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)} }
+
+/* STATS */
+.stats { background:var(–warm-brown);display:flex;justify-content:center;align-items:center;gap:4rem;padding:2rem 3rem;flex-wrap:wrap; }
+.stat { text-align:center; }
+.stat-num { font-family:‘Playfair Display’,serif;font-size:2.4rem;font-weight:700;color:var(–peach);display:block;line-height:1; }
+.stat-label { font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(253,246,238,0.75); }
+
+/* GENERIC SECTION */
+section { position:relative;overflow:hidden; }
+.inner { max-width:1200px;margin:0 auto;padding:6rem 2rem; }
+.tag { display:inline-block;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(–dusty-teal);font-weight:500;margin-bottom:0.7rem; }
+.sec-title { font-family:‘Playfair Display’,serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.2;color:var(–text-dark);margin-bottom:1.2rem; }
+.sec-title em { font-style:italic;color:var(–dusty-teal); }
+.sec-body { font-size:1.02rem;line-height:1.85;color:var(–text-mid);max-width:560px; }
+
+/* WHY COORG */
+.why { background:linear-gradient(150deg, #eef4ec 0%, #fdf6ee 55%, #ece8f5 100%); }
+.why-grid { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:4rem; }
+.mosaic { display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 180px;gap:10px;border-radius:24px;overflow:hidden; }
+.m-img { overflow:hidden; }
+.m-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block; }
+.m-img:hover img { transform:scale(1.07); }
+.m-img:first-child { grid-row:1/3; }
+
+/* PILLS */
+.pills { display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:2rem; }
+.pill { background:white;border:1.5px solid rgba(181,200,177,0.5);padding:0.48rem 1.1rem;border-radius:100px;font-size:0.82rem;color:var(–text-mid);display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;cursor:default; }
+.pill:hover { background:var(–sage);border-color:var(–sage);color:white;transform:translateY(-2px); }
+
+/* PARALLAX SCENES */
+.pscene { height:72vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden; }
+.pbg { position:absolute;inset:-20%;will-change:transform; }
+.pbg img { width:100%;height:100%;object-fit:cover;display:block; }
+.poverlay { position:absolute;inset:0; }
+.ptext { position:relative;z-index:10;text-align:center;padding:2rem;color:white; }
+.ptext h2 { font-family:‘Playfair Display’,serif;font-size:clamp(2.5rem,6vw,5rem);line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,0.5);margin-bottom:0.8rem; }
+.ptext p { font-family:‘Cormorant Garamond’,serif;font-size:1.45rem;font-style:italic;opacity:0.92;text-shadow:0 2px 12px rgba(0,0,0,0.4); }
+
+/* ACTIVITIES */
+.activities { background:#fdf6ee; }
+.act-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem; }
+.act-card { border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:transform 0.35s,box-shadow 0.35s;box-shadow:0 4px 20px rgba(60,40,30,0.08);background:white; }
+.act-card:hover { transform:translateY(-8px);box-shadow:0 20px 50px rgba(60,40,30,0.18); }
+.act-img { height:210px;overflow:hidden; }
+.act-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block; }
+.act-card:hover .act-img img { transform:scale(1.1); }
+.act-body { padding:1.4rem; }
+.act-emoji { font-size:1.5rem;margin-bottom:0.4rem;display:block; }
+.act-title { font-family:‘Playfair Display’,serif;font-size:1.05rem;font-weight:700;color:var(–text-dark);margin-bottom:0.4rem; }
+.act-desc { font-size:0.84rem;line-height:1.65;color:var(–text-mid); }
+.act-tag { display:inline-block;margin-top:0.8rem;background:var(–blush);color:var(–warm-brown);font-size:0.7rem;letter-spacing:0.08em;padding:0.28rem 0.8rem;border-radius:100px;text-transform:uppercase; }
+
+/* GIRLS TRIP */
+.girls { background:linear-gradient(135deg, #e8efe7 0%, #ece4f0 100%); }
+.girls-layout { display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;margin-top:4rem; }
+.rl { display:flex;flex-direction:column;gap:1.5rem; }
+.ri { display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem;background:white;border-radius:16px;border:1px solid rgba(212,197,226,0.5);transition:transform 0.25s,box-shadow 0.25s; }
+.ri:hover { transform:translateX(6px);box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+.rnum { font-family:‘Playfair Display’,serif;font-size:1.9rem;font-weight:700;color:var(–lavender);line-height:1;min-width:2.2rem; }
+.rtxt h4 { font-weight:600;margin-bottom:0.35rem;color:var(–text-dark);font-size:0.97rem; }
+.rtxt p { font-size:0.86rem;color:var(–text-mid);line-height:1.65; }
+
+/* Girls image stack */
+.gstack { position:relative;padding-bottom:110%; }
+.gi { position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 15px 50px rgba(60,40,30,0.2); }
+.gi img { width:100%;height:100%;object-fit:cover;display:block; }
+.gi1 { width:70%;height:55%;top:0;left:0; }
+.gi2 { width:58%;height:48%;bottom:0;right:0; }
+.gi3 { width:42%;height:38%;bottom:18%;left:22%;z-index:3;border:3px solid white; }
+.gbadge { position:absolute;background:white;border-radius:14px;padding:0.75rem 1rem;font-size:0.78rem;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,0.12);color:var(–text-dark);display:flex;align-items:center;gap:0.5rem;animation:bob 5s ease-in-out infinite alternate;z-index:5; }
+.gb1 { top:-4%;right:-8%;animation-delay:0s; }
+.gb2 { bottom:2%;left:-10%;animation-delay:-2.5s; }
+@keyframes bob { 0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-10px) rotate(2deg)} }
+
+/* TICKER */
+.tkwrap { background:var(–warm-brown);padding:3.5rem 0;overflow:hidden; }
+.tkhead { font-family:‘Playfair Display’,serif;font-size:0.9rem;letter-spacing:0.2em;text-transform:uppercase;color:var(–peach);text-align:center;margin-bottom:2rem; }
+.ticker { display:flex;gap:1.4rem;animation:tickScroll 30s linear infinite;width:max-content; }
+.titem { background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:100px;padding:0.65rem 1.4rem;color:var(–cream);font-size:0.86rem;display:flex;align-items:center;gap:0.55rem;white-space:nowrap; }
+@keyframes tickScroll { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+
+/* GALLERY */
+.gallery { background:linear-gradient(160deg, #f0f5ef 0%, #ece8f5 100%); }
+.gal-grid { display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 200px;gap:12px;margin-top:3rem; }
+.gc { border-radius:16px;overflow:hidden;position:relative;cursor:pointer; }
+.gc img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block; }
+.gc:hover img { transform:scale(1.08); }
+.gc.tall { grid-row:1/3; }
+.gc.wide { grid-column:2/4; }
+.gcap { position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(transparent,rgba(20,10,5,0.72));color:white;font-size:0.78rem;opacity:0;transition:opacity 0.3s; }
+.gc:hover .gcap { opacity:1; }
+
+/* COLLEGE */
+.college { background:#fdf6ee; }
+.coll-inner { max-width:920px;margin:0 auto;text-align:center;padding:6rem 2rem; }
+.adv-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:3rem;text-align:left; }
+.acard { background:white;border-radius:20px;overflow:hidden;border:1.5px solid rgba(245,217,208,0.6);transition:transform 0.3s,box-shadow 0.3s; }
+.acard:hover { transform:translateY(-6px);box-shadow:0 16px 40px rgba(60,40,30,0.12); }
+.acard-img { height:150px;overflow:hidden; }
+.acard-img img { width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s; }
+.acard:hover .acard-img img { transform:scale(1.07); }
+.acard-body { padding:1.5rem; }
+.aicon { font-size:1.8rem;margin-bottom:0.6rem;display:block; }
+.acard h3 { font-family:‘Playfair Display’,serif;font-size:1.05rem;margin-bottom:0.5rem;color:var(–text-dark); }
+.acard p { font-size:0.85rem;line-height:1.7;color:var(–text-mid); }
+
+/* FINAL CTA */
+.final { position:relative;overflow:hidden; }
+.final-bg-img { position:absolute;inset:0; }
+.final-bg-img img { width:100%;height:100%;object-fit:cover;display:block; }
+.final-ov { position:absolute;inset:0;background:linear-gradient(135deg, rgba(30,70,50,0.9) 0%, rgba(50,30,70,0.87) 50%, rgba(70,30,45,0.9) 100%); }
+.final-inner { position:relative;z-index:1;text-align:center;padding:9rem 2rem; }
+.final-inner h2 { font-family:‘Playfair Display’,serif;font-size:clamp(2.5rem,6vw,5rem);color:white;line-height:1.1;margin-bottom:1rem; }
+.final-inner h2 em { font-style:italic;color:var(–peach); }
+.final-inner > p { font-family:‘Cormorant Garamond’,serif;font-size:1.4rem;font-style:italic;color:rgba(255,255,255,0.82);margin-bottom:3rem; }
+.brow { display:flex;gap:1rem;justify-content:center;flex-wrap:wrap; }
+.bp { background:var(–peach);color:var(–warm-brown);padding:1rem 2.5rem;border-radius:100px;font-weight:600;font-size:0.97rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 8px 30px rgba(247,197,168,0.4); }
+.bp:hover { transform:translateY(-4px);box-shadow:0 14px 40px rgba(247,197,168,0.55); }
+.bg { background:rgba(255,255,255,0.12);color:white;border:1.5px solid rgba(255,255,255,0.4);padding:1rem 2.5rem;border-radius:100px;font-size:0.97rem;text-decoration:none;transition:background 0.2s; }
+.bg:hover { background:rgba(255,255,255,0.22); }
+
+/* REVEAL */
+.reveal { opacity:0;transform:translateY(36px);transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal.visible { opacity:1;transform:translateY(0); }
+.d1{transition-delay:0.12s} .d2{transition-delay:0.24s} .d3{transition-delay:0.36s} .d4{transition-delay:0.48s}
+
+footer { background:var(–text-dark);color:rgba(255,255,255,0.5);text-align:center;padding:2rem;font-size:0.82rem; }
+footer span { color:var(–peach); }
+
+@media(max-width:768px){
+nav ul{display:none} nav{padding:1rem 1.5rem}
+.why-grid,.girls-layout{grid-template-columns:1fr;gap:2.5rem}
+.act-grid{grid-template-columns:1fr}
+.adv-grid{grid-template-columns:1fr}
+.gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.gc.tall,.gc.wide{grid-row:auto;grid-column:auto}
+.inner{padding:4rem 1.5rem}
+.stats{gap:2rem}
+.gb1,.gb2{display:none}
+.mosaic{grid-template-rows:170px 140px}
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="logo">Coorg <span>Awaits</span> 🌿</div>
+  <ul>
+    <li><a href="#why">Why Coorg</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#girls">Girls Trip</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#college">College Life</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-img" id="heroBg">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85" alt="Misty mountain landscape Coorg">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✨ The trip your future self will thank you for</div>
+    <h1 class="hero-title">Come to<br><em>Coorg</em></h1>
+    <p class="hero-sub">Misty mountains, coffee-scented mornings & memories you'll never forget — with your favourite girls.</p>
+    <a href="#why" class="hero-cta">Explore the Magic ↓</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="sline"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats">
+  <div class="stat"><span class="stat-num">1,525m</span><span class="stat-label">Above Sea Level</span></div>
+  <div class="stat"><span class="stat-num">300+</span><span class="stat-label">Sq. km of Coffee</span></div>
+  <div class="stat"><span class="stat-num">22°C</span><span class="stat-label">Perfect Weather</span></div>
+  <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Memories to Make</span></div>
+</div>
+
+<!-- WHY COORG -->
+
+<section class="why" id="why">
+  <div class="inner">
+    <div style="text-align:center">
+      <span class="tag reveal">🌿 The Scotland of India</span>
+      <h2 class="sec-title reveal" style="text-align:center;max-width:620px;margin:0 auto 1rem;">Why Coorg is the <em>perfect</em> escape</h2>
+      <p class="sec-body reveal" style="margin:0 auto;text-align:center;">Nestled in the Western Ghats, Coorg is a magical blend of misty hills, lush coffee estates, gushing waterfalls, and warm Kodava hospitality — a place that truly heals your soul.</p>
+    </div>
+    <div class="why-grid">
+      <div class="mosaic reveal">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=800&q=80" alt="Misty green forest hills" loading="lazy">
+        </div>
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Foggy mountain valley" loading="lazy">
+        </div>
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Lush green landscape" loading="lazy">
+        </div>
+      </div>
+      <div class="reveal d2">
+        <span class="tag">What makes it magical</span>
+        <h3 class="sec-title" style="font-size:2rem;">A feast for your eyes,<br>peace for your <em>mind</em></h3>
+        <p class="sec-body">Imagine waking up to clouds kissing hilltops, breathing in fresh coffee-scented air, walking through emerald plantations, and watching the most stunning sunsets you've ever seen — all with your best friends beside you.</p>
+        <div class="pills">
+          <div class="pill">🌲 Rainforests</div>
+          <div class="pill">☕ Coffee Estates</div>
+          <div class="pill">🦋 Wildlife</div>
+          <div class="pill">💧 Waterfalls</div>
+          <div class="pill">🌄 Sunrise Views</div>
+          <div class="pill">🍃 Fresh Air</div>
+          <div class="pill">📸 Photo Ops</div>
+          <div class="pill">🌸 Spice Gardens</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 1 -->
+
+<div class="pscene" id="ps1">
+  <div class="pbg" id="pb1">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=80" alt="Misty mountain peaks" loading="lazy">
+  </div>
+  <div class="poverlay" style="background:linear-gradient(to bottom,rgba(15,35,25,0.35),rgba(8,25,18,0.7))"></div>
+  <div class="ptext">
+    <h2>Wake up inside<br>the clouds ☁️</h2>
+    <p>Misty mornings so beautiful, they don't feel real</p>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+
+<section class="activities" id="activities">
+  <div class="inner">
+    <span class="tag reveal">🎒 Things to Do</span>
+    <h2 class="sec-title reveal">Adventures that fill your<br><em>camera roll & heart</em></h2>
+    <p class="sec-body reveal">From trekking misty peaks to sipping chai at a plantation — every moment is a brand new story.</p>
+    <div class="act-grid">
+      <div class="act-card reveal">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=700&q=80" alt="Mountain trek" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">🥾</span>
+          <div class="act-title">Tadiandamol Trek</div>
+          <div class="act-desc">Hike to Coorg's highest peak. The 360° view at the top will leave you speechless — and with the best photos of your life.</div>
+          <span class="act-tag">Adventure</span>
+        </div>
+      </div>
+      <div class="act-card reveal d1">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=700&q=80" alt="Waterfall forest" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">💧</span>
+          <div class="act-title">Abbey Falls</div>
+          <div class="act-desc">Stand before a majestic waterfall tumbling through coffee and spice plantations. The mist on your face is pure bliss.</div>
+          <span class="act-tag">Nature</span>
+        </div>
+      </div>
+      <div class="act-card reveal d2">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80" alt="Coffee cup" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">☕</span>
+          <div class="act-title">Coffee Plantation Walk</div>
+          <div class="act-desc">Learn how your morning coffee comes to life. Walk through aromatic estates, pick beans, and sip fresh-brewed filter coffee.</div>
+          <span class="act-tag">Cultural</span>
+        </div>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=700&q=80" alt="Elephant nature" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">🐘</span>
+          <div class="act-title">Dubare Elephant Camp</div>
+          <div class="act-desc">Feed, bathe and bond with gentle giants in a riverside camp. This is the kind of magical you cannot find anywhere else.</div>
+          <span class="act-tag">Wildlife</span>
+        </div>
+      </div>
+      <div class="act-card reveal d1">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=700&q=80" alt="River adventure" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">⛵</span>
+          <div class="act-title">Cauvery River Rafting</div>
+          <div class="act-desc">Navigate the rapids of the Cauvery river with your squad. Screaming together through white water = bonding forever.</div>
+          <span class="act-tag">Thrill</span>
+        </div>
+      </div>
+      <div class="act-card reveal d2">
+        <div class="act-img"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700&q=80" alt="Sunset landscape" loading="lazy"></div>
+        <div class="act-body">
+          <span class="act-emoji">🌅</span>
+          <div class="act-title">Raja's Seat Sunset</div>
+          <div class="act-desc">Watch the sun set from where Kodava kings once sat. The sky turns gold, rose and violet — your photos will be legendary.</div>
+          <span class="act-tag">Scenic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 2 -->
+
+<div class="pscene" id="ps2">
+  <div class="pbg" id="pb2">
+    <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1800&q=80" alt="Waterfall forest" loading="lazy">
+  </div>
+  <div class="poverlay" style="background:linear-gradient(to bottom,rgba(5,40,40,0.38),rgba(3,25,25,0.68))"></div>
+  <div class="ptext">
+    <h2>Feel the rush<br>of Abbey Falls 💧</h2>
+    <p>Where the water sings louder than your worries</p>
+  </div>
+</div>
+
+<!-- GIRLS TRIP -->
+
+<section class="girls" id="girls">
+  <div class="inner">
+    <span class="tag reveal">👯‍♀️ The Girls Trip</span>
+    <h2 class="sec-title reveal">Why this trip will be your<br><em>most cherished</em> memory</h2>
+    <div class="girls-layout">
+      <div class="rl">
+        <div class="ri reveal">
+          <span class="rnum">01</span>
+          <div class="rtxt">
+            <h4>Laugh so hard your stomach hurts 😂</h4>
+            <p>New places with your best friends = nonstop inside jokes and the kind of laughter that heals everything. You'll talk about this trip for years.</p>
+          </div>
+        </div>
+        <div class="ri reveal d1">
+          <span class="rnum">02</span>
+          <div class="rtxt">
+            <h4>Disconnect to truly reconnect 📵</h4>
+            <p>Away from screens and assignments — you'll have real conversations, deep talks, and genuinely be present with each other in nature.</p>
+          </div>
+        </div>
+        <div class="ri reveal d2">
+          <span class="rnum">03</span>
+          <div class="rtxt">
+            <h4>Build confidence together 💪</h4>
+            <p>Trekking a mountain, navigating new places, trying new food — you'll come back feeling brave and capable in ways you didn't expect.</p>
+          </div>
+        </div>
+        <div class="ri reveal d3">
+          <span class="rnum">04</span>
+          <div class="rtxt">
+            <h4>Completely safe & welcoming 🛡️</h4>
+            <p>Coorg is one of India's safest destinations. The locals are warm, the resorts beautiful, and the vibes are pure peace.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gstack reveal d2">
+        <div class="gi gi1">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=700&q=80" alt="Friends travel" loading="lazy">
+        </div>
+        <div class="gi gi2">
+          <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=600&q=80" alt="Trip memories" loading="lazy">
+        </div>
+        <div class="gi gi3">
+          <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500&q=80" alt="Travel adventure" loading="lazy">
+        </div>
+        <div class="gbadge gb1"><span>✨</span><span>Core memory unlocked</span></div>
+        <div class="gbadge gb2"><span>📸</span><span>Photo dump ready</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+
+<div class="tkwrap">
+  <p class="tkhead">Moments you'll talk about forever</p>
+  <div style="overflow:hidden">
+    <div class="ticker">
+      <div class="titem">🌄 Sunrise on Brahmagiri Peak</div>
+      <div class="titem">☕ First sip of plantation coffee</div>
+      <div class="titem">💧 Soaked at Abbey Falls</div>
+      <div class="titem">🐘 Elephant bath at Dubare</div>
+      <div class="titem">🌿 Lost in a coffee estate</div>
+      <div class="titem">📸 Golden hour at Raja's Seat</div>
+      <div class="titem">🌙 Midnight star gazing</div>
+      <div class="titem">🍛 Authentic Kodava pandi curry</div>
+      <div class="titem">🥾 Summit of Tadiandamol</div>
+      <div class="titem">🌸 Flower fields everywhere</div>
+      <div class="titem">🦋 Butterflies in the forest</div>
+      <div class="titem">🌈 Rainbow after the rain</div>
+      <div class="titem">🌄 Sunrise on Brahmagiri Peak</div>
+      <div class="titem">☕ First sip of plantation coffee</div>
+      <div class="titem">💧 Soaked at Abbey Falls</div>
+      <div class="titem">🐘 Elephant bath at Dubare</div>
+      <div class="titem">🌿 Lost in a coffee estate</div>
+      <div class="titem">📸 Golden hour at Raja's Seat</div>
+      <div class="titem">🌙 Midnight star gazing</div>
+      <div class="titem">🍛 Authentic Kodava pandi curry</div>
+      <div class="titem">🥾 Summit of Tadiandamol</div>
+      <div class="titem">🌸 Flower fields everywhere</div>
+      <div class="titem">🦋 Butterflies in the forest</div>
+      <div class="titem">🌈 Rainbow after the rain</div>
+    </div>
+  </div>
+</div>
+
+<!-- PARALLAX 3 -->
+
+<div class="pscene" id="ps3">
+  <div class="pbg" id="pb3">
+    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1800&q=80" alt="Beautiful sunset mountains" loading="lazy">
+  </div>
+  <div class="poverlay" style="background:linear-gradient(to bottom,rgba(70,25,5,0.3),rgba(45,12,3,0.68))"></div>
+  <div class="ptext">
+    <h2>Sunsets straight<br>out of a dream 🌅</h2>
+    <p>Raja's Seat — where the sky goes on forever</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="inner" style="padding-bottom:6rem">
+    <div style="text-align:center">
+      <span class="tag reveal">📸 Visual Diary</span>
+      <h2 class="sec-title reveal" style="text-align:center">A glimpse of what <em>awaits you</em></h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gc tall reveal">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80" alt="Misty forest" loading="lazy">
+        <div class="gcap">Western Ghats — Ancient misty forests</div>
+      </div>
+      <div class="gc wide reveal d1">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80" alt="Green valley panorama" loading="lazy">
+        <div class="gcap">Rolling green valleys of Coorg</div>
+      </div>
+      <div class="gc reveal d2">
+        <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=500&q=80" alt="Waterfall" loading="lazy">
+        <div class="gcap">Abbey Falls in full glory</div>
+      </div>
+      <div class="gc reveal d3">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Mountain peak" loading="lazy">
+        <div class="gcap">Summit views — Tadiandamol peak</div>
+      </div>
+      <div class="gc reveal d1">
+        <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=500&q=80" alt="Forest sunlight" loading="lazy">
+        <div class="gcap">Sunlight through Kodagu forests</div>
+      </div>
+      <div class="gc reveal d2">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500&q=80" alt="Lake reflection" loading="lazy">
+        <div class="gcap">Still waters and perfect reflections</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLEGE LIFE -->
+
+<section class="college" id="college">
+  <div class="coll-inner">
+    <span class="tag reveal">🎓 Why Now?</span>
+    <h2 class="sec-title reveal">College is the <em>only time</em><br>in your life for this</h2>
+    <p class="sec-body reveal" style="margin:0 auto;text-align:center;">You'll never again have this exact mix of freedom, zero real responsibilities, and these specific friends. Travel now — before life gets complicated.</p>
+    <div class="adv-grid">
+      <div class="acard reveal">
+        <div class="acard-img"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="Friends travel together" loading="lazy"></div>
+        <div class="acard-body">
+          <span class="aicon">⏳</span>
+          <h3>This phase won't last forever</h3>
+          <p>Jobs, distance, and responsibilities come after college. These friendships, this freedom, this lightness — it's fleeting. Grab it while it's here.</p>
+        </div>
+      </div>
+      <div class="acard reveal d1">
+        <div class="acard-img"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=600&q=80" alt="Travel adventure road" loading="lazy"></div>
+        <div class="acard-body">
+          <span class="aicon">🧠</span>
+          <h3>Travel makes you smarter</h3>
+          <p>Navigating new places builds problem-solving, independence, and cultural intelligence. It literally broadens your mind — backed by science!</p>
+        </div>
+      </div>
+      <div class="acard reveal d2">
+        <div class="acard-img"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Beautiful resort nature" loading="lazy"></div>
+        <div class="acard-body">
+          <span class="aicon">💸</span>
+          <h3>Budget-friendly destination</h3>
+          <p>Coorg is surprisingly affordable! Homestays, local food, shared transport — an amazing experience without breaking the bank.</p>
+        </div>
+      </div>
+      <div class="acard reveal d3">
+        <div class="acard-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Nature forest peace" loading="lazy"></div>
+        <div class="acard-body">
+          <span class="aicon">🌿</span>
+          <h3>Digital detox & mental reset</h3>
+          <p>Study stress, exam pressure, social media anxiety — nature literally resets your nervous system. You'll come back refreshed and ready to conquer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="final">
+  <div class="final-bg-img">
+    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1800&q=80" alt="Mountain panorama" loading="lazy">
+  </div>
+  <div class="final-ov"></div>
+  <div class="final-inner">
+    <h2>So… are you<br><em>coming or not?</em> 🌿</h2>
+    <p>Your future self is already packing her bags</p>
+    <div class="brow">
+      <a href="#why" class="bp">Yes, Let's Go to Coorg! 🎉</a>
+      <a href="#activities" class="bg">Show Me More ↓</a>
+    </div>
+    <p style="margin-top:3rem;color:rgba(255,255,255,0.45);font-size:0.83rem;">🌿 Made with love — to convince the one person who needs a little push</p>
+  </div>
+</section>
+
+<footer>
+  <p>🌿 Coorg Awaits — The <span>Scotland of India</span> is calling your name.</p>
+</footer>
+
+<script>
+  // Cursor
+  const cur=document.getElementById('cursor'), cring=document.getElementById('cring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cur.style.transform=`translate(${mx-8}px,${my-8}px)`;
+  });
+  (function tick(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    cring.style.transform=`translate(${rx-19}px,${ry-19}px)`;
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,.act-card,.ri,.acard,.gc').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cring.style.width='56px';cring.style.height='56px';});
+    el.addEventListener('mouseleave',()=>{cring.style.width='38px';cring.style.height='38px';});
+  });
+
+  // Parallax
+  const heroBg=document.getElementById('heroBg');
+  const scenes=[
+    {s:document.getElementById('ps1'),b:document.getElementById('pb1')},
+    {s:document.getElementById('ps2'),b:document.getElementById('pb2')},
+    {s:document.getElementById('ps3'),b:document.getElementById('pb3')},
+  ];
+  window.addEventListener('scroll',()=>{
+    const sy=window.pageYOffset;
+    if(heroBg) heroBg.style.transform=`translateY(${sy*0.42}px)`;
+    scenes.forEach(({s,b})=>{
+      if(!s||!b) return;
+      const r=s.getBoundingClientRect();
+      b.style.transform=`translateY(${r.top*0.38}px)`;
+    });
+  },{passive:true});
+
+  // Reveal
+  const revs=document.querySelectorAll('.reveal');
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+  },{threshold:0.1}).observe && (()=>{
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+    },{threshold:0.1});
+    revs.forEach(el=>obs.observe(el));
+  })();
+</script>
+
+</body>
+</html>
